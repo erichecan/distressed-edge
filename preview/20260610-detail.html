@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thunder Bay Hillcrest Motel — DistressedEdge</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { background: #060B14; font-family: 'Inter', sans-serif; color: #E2E8F0; }
+    .font-heading { font-family: 'Space Grotesk', sans-serif; }
+    .grad-gold { background: linear-gradient(135deg, #F59E0B, #FB923C); }
+    .text-grad { background: linear-gradient(135deg, #FCD34D, #F97316); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .nav-link { color: #94A3B8; font-size: 14px; transition: color 0.2s; text-decoration: none; }
+    .nav-link:hover, .nav-link.active { color: #F59E0B; }
+    .btn-primary { background: linear-gradient(135deg, #F59E0B, #FB923C); color: #060B14; font-weight: 600; padding: 12px 24px; border-radius: 8px; font-size: 14px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: opacity 0.2s; cursor: pointer; border: none; }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-outline { border: 1px solid rgba(245,158,11,0.4); color: #F59E0B; padding: 8px 18px; border-radius: 8px; font-size: 14px; text-decoration: none; display: inline-block; transition: background 0.2s; cursor: pointer; background: transparent; }
+    .btn-outline:hover { background: rgba(245,158,11,0.08); }
+    .btn-ghost { border: 1px solid rgba(255,255,255,0.1); color: #94A3B8; padding: 8px 18px; border-radius: 8px; font-size: 14px; text-decoration: none; display: inline-block; transition: all 0.2s; cursor: pointer; background: transparent; }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.2); color: #E2E8F0; }
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 9999px; font-size: 12px; font-weight: 600; }
+    .tag-recv { background: rgba(245,158,11,0.12); color: #FDE68A; border: 1px solid rgba(245,158,11,0.2); }
+    .tag-hotel { background: rgba(245,158,11,0.1); color: #FCD34D; }
+    .info-card { background: #111D33; border: 1px solid rgba(245,158,11,0.08); border-radius: 12px; padding: 24px; }
+    .info-row { display: flex; justify-content: space-between; align-items: start; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+    .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .signal-tag { display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 6px; font-size: 12px; margin: 3px; }
+    .signal-high { background: rgba(239,68,68,0.12); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.2); }
+    .signal-med { background: rgba(245,158,11,0.12); color: #FDE68A; border: 1px solid rgba(245,158,11,0.2); }
+    .signal-low { background: rgba(100,116,139,0.12); color: #94A3B8; border: 1px solid rgba(100,116,139,0.15); }
+    .asset-card-sm { background: #111D33; border: 1px solid rgba(245,158,11,0.08); border-radius: 10px; padding: 16px; transition: all 0.2s; text-decoration: none; display: block; color: inherit; }
+    .asset-card-sm:hover { border-color: rgba(245,158,11,0.25); transform: translateY(-2px); }
+    .score-badge { background: rgba(34,197,94,0.12); border: 2px solid rgba(34,197,94,0.35); color: #86EFAC; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0; }
+    .saved-btn { background: #111D33; border: 1px solid rgba(245,158,11,0.15); color: #94A3B8; padding: 10px 18px; border-radius: 8px; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; }
+    .saved-btn:hover { border-color: rgba(245,158,11,0.4); color: #F59E0B; }
+    .saved-btn.active { background: rgba(245,158,11,0.12); border-color: rgba(245,158,11,0.4); color: #F59E0B; }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header style="background: rgba(6,11,20,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(245,158,11,0.08);" class="fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="20260610-index.html" class="flex items-center gap-3">
+      <div class="grad-gold w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0">
+        <span class="font-heading font-bold text-sm" style="color:#060B14;">DE</span>
+      </div>
+      <span class="font-heading font-semibold text-lg text-white">DistressedEdge</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8">
+      <a href="20260610-index.html" class="nav-link">首页</a>
+      <a href="20260610-dashboard.html" class="nav-link active">资产库</a>
+      <a href="20260610-pricing.html" class="nav-link">定价</a>
+      <a href="20260610-about.html" class="nav-link">关于</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="20260610-pricing.html" class="btn-outline">升级 Pro</a>
+      <div class="w-9 h-9 rounded-full grad-gold flex items-center justify-center cursor-pointer">
+        <span class="font-heading font-bold text-sm" style="color:#060B14;">W</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="pt-24 pb-20 max-w-7xl mx-auto px-6">
+
+  <!-- Breadcrumb -->
+  <div class="flex items-center gap-2 text-sm text-slate-500 mb-6">
+    <a href="20260610-dashboard.html" style="color:#F59E0B;text-decoration:none;" class="hover:opacity-80">← 返回资产库</a>
+    <span>/</span>
+    <span>Thunder Bay Hillcrest Motel</span>
+  </div>
+
+  <!-- Page Title Row -->
+  <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 mb-8">
+    <div>
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <span class="badge tag-recv">⚖️ Receivership</span>
+        <span class="badge tag-hotel">🏨 酒店/Motel</span>
+        <span style="background:rgba(34,197,94,0.12);color:#86EFAC;border:1px solid rgba(34,197,94,0.2);" class="badge">● 活跃</span>
+      </div>
+      <h1 class="font-heading font-bold text-white mb-2" style="font-size: clamp(22px, 3vw, 32px);">Thunder Bay Hillcrest Motel</h1>
+      <p class="text-slate-400">📍 Thunder Bay, ON · 管理人：KSV Advisory · 案件编号 ON-2026-0411</p>
+    </div>
+    <div class="flex items-center gap-3 flex-wrap">
+      <button class="saved-btn" onclick="this.classList.toggle('active'); this.innerHTML = this.classList.contains('active') ? '★ 已收藏' : '☆ 收藏'">
+        ☆ 收藏
+      </button>
+      <a href="20260610-about.html" class="btn-primary">📧 联系破产管理人</a>
+    </div>
+  </div>
+
+  <!-- Main 2-col layout -->
+  <div class="grid lg:grid-cols-5 gap-8">
+
+    <!-- LEFT: Asset Details (3/5) -->
+    <div class="lg:col-span-3 space-y-6">
+
+      <!-- Key Numbers -->
+      <div class="grid grid-cols-3 gap-4">
+        <div class="info-card text-center">
+          <div class="text-slate-500 text-xs mb-1">最低投标价</div>
+          <div class="font-heading font-bold text-grad" style="font-size: 22px;">$680,000</div>
+        </div>
+        <div class="info-card text-center">
+          <div class="text-slate-500 text-xs mb-1">MPAC 评估价</div>
+          <div class="font-heading font-bold text-white" style="font-size: 22px;">$1,140,000</div>
+        </div>
+        <div class="info-card text-center" style="border-color: rgba(239,68,68,0.2);">
+          <div class="text-slate-500 text-xs mb-1">截止日期</div>
+          <div class="font-heading font-bold text-red-400" style="font-size: 22px;">07月03日</div>
+          <div class="text-red-400 text-xs mt-1">⚡ 23 天后</div>
+        </div>
+      </div>
+
+      <!-- Basic Info -->
+      <div class="info-card">
+        <div class="font-heading font-semibold text-white mb-4">📋 资产基本信息</div>
+        <div class="info-row">
+          <span class="text-slate-500 text-sm">完整地址</span>
+          <span class="text-white text-sm text-right">1842 Harbour Expressway, Thunder Bay, ON P7B 4Y3</span>
+        </div>
+        <div class="info-row">
+          <span class="text-slate-500 text-sm">资产类型</span>
+          <span class="text-amber-400 text-sm font-medium">独立汽车旅馆（Motel）</span>
+        </div>
+        <div class="info-row">
+          <span class="text-slate-500 text-sm">客房数量</span>
+          <span class="text-white text-sm">46 间客房（含 2 套房）</span>
+        </div>
+        <div class="info-row">
+          <span class="text-slate-500 text-sm">建筑年份</span>
+          <span class="text-white text-sm">1978年（1994年翻修）</span>
+        </div>
+        <div class="info-row">
+          <span class="text-slate-500 text-sm">地块面积</span>
+          <span class="text-white text-sm">1.8 英亩 · C3 商业分区</span>
+        </div>
+        <div class="info-row">
+          <span class="text-slate-500 text-sm">当前状态</span>
+          <span style="color:#FCA5A5;" class="text-sm">已停止运营（2026年2月）</span>
+        </div>
+        <div class="info-row">
+          <span class="text-slate-500 text-sm">品牌标识</span>
+          <span class="text-white text-sm">无品牌（独立经营）</span>
+        </div>
+      </div>
+
+      <!-- Key Dates -->
+      <div class="info-card">
+        <div class="font-heading font-semibold text-white mb-4">📅 关键日期</div>
+        <div class="space-y-3">
+          <div class="flex items-center gap-4">
+            <div style="width: 12px; height: 12px; background: #EF4444; border-radius: 50%; flex-shrink: 0; box-shadow: 0 0 8px rgba(239,68,68,0.5);"></div>
+            <div class="flex-1">
+              <div class="text-white text-sm font-medium">投标截止日期</div>
+              <div class="text-red-400 text-xs">2026-07-03 · 下午 3:00 EST（23 天后）</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div style="width: 12px; height: 12px; background: #F59E0B; border-radius: 50%; flex-shrink: 0;"></div>
+            <div class="flex-1">
+              <div class="text-white text-sm font-medium">资产开放参观日</div>
+              <div class="text-amber-400 text-xs">2026-06-20 · 上午 10:00–12:00</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div style="width: 12px; height: 12px; background: #22C55E; border-radius: 50%; flex-shrink: 0;"></div>
+            <div class="flex-1">
+              <div class="text-white text-sm font-medium">破产管理人任命日</div>
+              <div class="text-slate-500 text-xs">2026-02-14</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div style="width: 12px; height: 12px; background: #6366F1; border-radius: 50%; flex-shrink: 0;"></div>
+            <div class="flex-1">
+              <div class="text-white text-sm font-medium">法院命令发出日</div>
+              <div class="text-slate-500 text-xs">2026-02-05 · Ontario Superior Court</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Source Info -->
+      <div class="info-card">
+        <div class="font-heading font-semibold text-white mb-4">🔗 数据来源</div>
+        <div class="info-row">
+          <span class="text-slate-500 text-sm">管理人</span>
+          <span style="color:#F59E0B;" class="text-sm font-medium">KSV Advisory Inc.</span>
+        </div>
+        <div class="info-row">
+          <span class="text-slate-500 text-sm">责任人</span>
+          <span class="text-white text-sm">R. Kideckel, Senior Vice President</span>
+        </div>
+        <div class="info-row">
+          <span class="text-slate-500 text-sm">联系邮箱</span>
+          <span class="text-blue-400 text-sm">rkideckel@ksv.ca</span>
+        </div>
+        <div class="info-row">
+          <span class="text-slate-500 text-sm">原始来源 URL</span>
+          <span class="text-slate-400 text-xs">ksv.ca/engagements/thunder-bay-...</span>
+        </div>
+        <div class="info-row">
+          <span class="text-slate-500 text-sm">首次采集</span>
+          <span class="text-slate-400 text-sm">2026-06-10 06:30 EST</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: AI Analysis (2/5) -->
+    <div class="lg:col-span-2 space-y-6">
+
+      <!-- AI Score Card -->
+      <div class="info-card text-center" style="border-color: rgba(34,197,94,0.2);">
+        <div class="font-heading font-semibold text-white mb-4">🤖 AI 投资价值评分</div>
+        <div class="relative mx-auto" style="width: 160px; height: 160px;">
+          <canvas id="scoreChart"></canvas>
+          <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);">
+            <div class="font-heading font-bold text-5xl text-grad">91</div>
+            <div class="text-slate-500 text-xs mt-1">/ 100 分</div>
+          </div>
+        </div>
+        <div class="mt-4 space-y-2">
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-slate-500">困境折价幅度</span>
+            <span class="text-green-400 font-medium">40% ↓</span>
+          </div>
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-slate-500">竞争激烈程度</span>
+            <span class="text-green-400 font-medium">极低</span>
+          </div>
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-slate-500">数据完整度</span>
+            <span class="text-amber-400 font-medium">高</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Distress Signals -->
+      <div class="info-card">
+        <div class="font-heading font-semibold text-white mb-4">⚠️ 困境信号（AI 提取）</div>
+        <div class="mb-4">
+          <div class="text-xs text-slate-500 mb-2">高优先级信号</div>
+          <div>
+            <span class="signal-tag signal-high">as-is where-is</span>
+            <span class="signal-tag signal-high">receiver appointed</span>
+            <span class="signal-tag signal-high">Court Order</span>
+          </div>
+        </div>
+        <div class="mb-4">
+          <div class="text-xs text-slate-500 mb-2">中等信号</div>
+          <div>
+            <span class="signal-tag signal-med">ceased operations</span>
+            <span class="signal-tag signal-med">mortgage default</span>
+            <span class="signal-tag signal-med">no brand flag</span>
+          </div>
+        </div>
+        <div>
+          <div class="text-xs text-slate-500 mb-2">背景信息</div>
+          <div>
+            <span class="signal-tag signal-low">46 units</span>
+            <span class="signal-tag signal-low">Thunder Bay</span>
+            <span class="signal-tag signal-low">C3 zoning</span>
+            <span class="signal-tag signal-low">1.8 acres</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Price Analysis -->
+      <div class="info-card">
+        <div class="font-heading font-semibold text-white mb-4">💰 价格分析</div>
+        <div class="space-y-3">
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <span class="text-slate-500">最低投标价</span>
+              <span class="text-white">$680,000</span>
+            </div>
+            <div style="background: rgba(255,255,255,0.05); height: 6px; border-radius: 3px; overflow: hidden;">
+              <div style="width: 60%; background: linear-gradient(90deg, #F59E0B, #FB923C); height: 100%; border-radius: 3px;"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <span class="text-slate-500">MPAC 评估价</span>
+              <span class="text-white">$1,140,000</span>
+            </div>
+            <div style="background: rgba(255,255,255,0.05); height: 6px; border-radius: 3px; overflow: hidden;">
+              <div style="width: 100%; background: rgba(100,116,139,0.4); height: 100%; border-radius: 3px;"></div>
+            </div>
+          </div>
+          <div class="pt-2" style="border-top: 1px solid rgba(255,255,255,0.05);">
+            <div class="text-xs text-slate-500 mb-1">折价空间估算</div>
+            <div class="font-heading font-bold text-2xl text-grad">$460,000</div>
+            <div class="text-green-400 text-xs">较评估价折价约 40%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Box -->
+      <div style="background: linear-gradient(135deg, rgba(245,158,11,0.08), rgba(251,146,60,0.05)); border: 1px solid rgba(245,158,11,0.2); border-radius: 12px; padding: 20px;">
+        <div class="font-heading font-semibold text-white mb-2">有意向？</div>
+        <p class="text-slate-400 text-sm mb-4">联系破产管理人 KSV Advisory 获取完整资料包（VDR 访问、现场参观安排）。</p>
+        <button class="btn-primary w-full justify-center mb-2">📧 发送意向邮件</button>
+        <button class="btn-ghost w-full text-center" style="display:block; width:100%; text-align:center;">📎 下载资产说明书</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Similar Assets -->
+  <div class="mt-12">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="font-heading font-bold text-white text-xl">相似困境资产</h2>
+      <a href="20260610-dashboard.html" style="color:#F59E0B;font-size:14px;text-decoration:none;">查看全部 →</a>
+    </div>
+    <div class="grid md:grid-cols-3 gap-5">
+      <a href="20260610-detail.html" class="asset-card-sm">
+        <div class="flex items-center justify-between mb-2">
+          <span class="badge tag-recv" style="font-size:11px;">Receivership</span>
+          <div class="score-badge">87</div>
+        </div>
+        <div class="font-heading font-semibold text-white text-sm mb-1">Barrie Inn & Suites</div>
+        <div class="text-slate-500 text-xs mb-3">📍 Barrie, ON · Hotel 89 rooms</div>
+        <div class="flex justify-between text-xs">
+          <span class="text-slate-500">要价</span>
+          <span class="text-white font-semibold">$2,800,000</span>
+        </div>
+      </a>
+      <a href="20260610-detail.html" class="asset-card-sm">
+        <div class="flex items-center justify-between mb-2">
+          <span class="badge" style="background:rgba(139,92,246,0.12);color:#C4B5FD;border:1px solid rgba(139,92,246,0.2);font-size:11px;">Power of Sale</span>
+          <div class="score-badge" style="background:rgba(245,158,11,0.12);border-color:rgba(245,158,11,0.35);color:#FDE68A;">74</div>
+        </div>
+        <div class="font-heading font-semibold text-white text-sm mb-1">Sudbury Budget Inn</div>
+        <div class="text-slate-500 text-xs mb-3">📍 Sudbury, ON · Motel 32 rooms</div>
+        <div class="flex justify-between text-xs">
+          <span class="text-slate-500">最低投标价</span>
+          <span class="text-white font-semibold">$420,000</span>
+        </div>
+      </a>
+      <a href="20260610-detail.html" class="asset-card-sm">
+        <div class="flex items-center justify-between mb-2">
+          <span class="badge tag-recv" style="font-size:11px;">Receivership</span>
+          <div class="score-badge" style="background:rgba(245,158,11,0.12);border-color:rgba(245,158,11,0.35);color:#FDE68A;">69</div>
+        </div>
+        <div class="font-heading font-semibold text-white text-sm mb-1">Sault Ste Marie Motor Inn</div>
+        <div class="text-slate-500 text-xs mb-3">📍 Sault Ste Marie, ON · 58 rooms</div>
+        <div class="flex justify-between text-xs">
+          <span class="text-slate-500">要价</span>
+          <span class="text-white font-semibold">$1,100,000</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer style="background: #030712; border-top: 1px solid rgba(245,158,11,0.08);" class="py-10">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <div class="grad-gold w-7 h-7 rounded-lg flex items-center justify-center">
+        <span class="font-heading font-bold text-xs" style="color:#060B14;">DE</span>
+      </div>
+      <span class="font-heading font-semibold text-white text-sm">DistressedEdge</span>
+    </div>
+    <nav class="flex items-center gap-6">
+      <a href="20260610-index.html" class="text-slate-500 text-sm hover:text-slate-300" style="text-decoration:none;">首页</a>
+      <a href="20260610-dashboard.html" class="text-slate-500 text-sm hover:text-slate-300" style="text-decoration:none;">资产库</a>
+      <a href="20260610-pricing.html" class="text-slate-500 text-sm hover:text-slate-300" style="text-decoration:none;">定价</a>
+      <a href="20260610-about.html" class="text-slate-500 text-sm hover:text-slate-300" style="text-decoration:none;">关于</a>
+    </nav>
+    <div class="text-slate-600 text-xs">数据来自公开法律文件，仅供参考，不构成投资建议。</div>
+  </div>
+</footer>
+
+<script>
+const ctx = document.getElementById('scoreChart').getContext('2d');
+new Chart(ctx, {
+  type: 'doughnut',
+  data: {
+    datasets: [{
+      data: [91, 9],
+      backgroundColor: [
+        'rgba(34, 197, 94, 0.85)',
+        'rgba(255, 255, 255, 0.04)'
+      ],
+      borderColor: [
+        'rgba(34, 197, 94, 0.3)',
+        'transparent'
+      ],
+      borderWidth: 1,
+      hoverOffset: 0
+    }]
+  },
+  options: {
+    cutout: '75%',
+    responsive: true,
+    maintainAspectRatio: true,
+    animation: { duration: 1200, easing: 'easeOutQuart' },
+    plugins: { legend: { display: false }, tooltip: { enabled: false } }
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>定价 — DistressedEdge 困境资产情报</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #060B14; font-family: 'Inter', sans-serif; color: #E2E8F0; min-height: 100vh; }
+    h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; }
+
+    .text-grad { background: linear-gradient(135deg, #FCD34D, #F97316); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .grad-gold { background: linear-gradient(135deg, #F59E0B, #FB923C); }
+    .glass-card { background: rgba(17,29,51,0.85); border: 1px solid rgba(245,158,11,0.12); backdrop-filter: blur(12px); }
+    .glass-card-pro { background: rgba(17,29,51,0.95); border: 1px solid rgba(245,158,11,0.45); backdrop-filter: blur(12px); }
+
+    .btn-primary { background: linear-gradient(135deg, #F59E0B, #FB923C); color: #060B14; font-weight: 700; border-radius: 8px; padding: 12px 28px; display: inline-flex; align-items: center; gap: 8px; transition: opacity 0.2s, transform 0.15s; cursor: pointer; text-decoration: none; font-size: 15px; }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-outline { border: 1px solid rgba(245,158,11,0.4); color: #F59E0B; font-weight: 600; border-radius: 8px; padding: 12px 28px; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s; cursor: pointer; text-decoration: none; font-size: 15px; background: transparent; }
+    .btn-outline:hover { background: rgba(245,158,11,0.08); border-color: rgba(245,158,11,0.7); }
+    .btn-ghost { border: 1px solid rgba(255,255,255,0.12); color: #94A3B8; font-weight: 500; border-radius: 8px; padding: 12px 28px; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s; cursor: pointer; text-decoration: none; font-size: 15px; background: transparent; }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.25); color: #CBD5E1; }
+
+    .nav-link { color: #94A3B8; font-size: 14px; font-weight: 500; text-decoration: none; padding: 6px 12px; border-radius: 6px; transition: color 0.2s; }
+    .nav-link:hover, .nav-link.active { color: #F59E0B; }
+
+    .price-ring { width: 72px; height: 72px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .check-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .check-item:last-child { border-bottom: none; }
+    .check-yes { color: #34D399; flex-shrink: 0; margin-top: 2px; }
+    .check-no { color: #475569; flex-shrink: 0; margin-top: 2px; }
+
+    .popular-badge { background: linear-gradient(135deg, #F59E0B, #FB923C); color: #060B14; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; letter-spacing: 0.05em; text-transform: uppercase; }
+
+    .faq-item { border-bottom: 1px solid rgba(245,158,11,0.08); }
+    .faq-question { padding: 20px 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: #E2E8F0; transition: color 0.2s; }
+    .faq-question:hover { color: #F59E0B; }
+    .faq-answer { padding: 0 0 20px; color: #94A3B8; line-height: 1.7; display: none; }
+    .faq-item.open .faq-answer { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); color: #F59E0B; }
+    .faq-icon { transition: transform 0.2s, color 0.2s; color: #475569; font-size: 20px; flex-shrink: 0; }
+
+    .compare-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .compare-row:first-child { border-top: 1px solid rgba(255,255,255,0.06); }
+    .compare-cell { padding: 14px 16px; font-size: 14px; }
+    .compare-cell.feature { color: #CBD5E1; }
+    .compare-cell.center { text-align: center; }
+    .compare-cell.pro-col { background: rgba(245,158,11,0.04); }
+    .compare-header { background: rgba(17,29,51,0.6); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .compare-header .free-h { color: #64748B; }
+    .compare-header .pro-h { color: #F59E0B; }
+    .compare-header .ent-h { color: #94A3B8; }
+
+    .hero-grid { background-image: linear-gradient(rgba(245,158,11,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(245,158,11,0.03) 1px, transparent 1px); background-size: 60px 60px; }
+
+    .toggle-btn { display: flex; background: rgba(17,29,51,0.8); border: 1px solid rgba(245,158,11,0.15); border-radius: 10px; padding: 4px; }
+    .toggle-option { padding: 8px 24px; border-radius: 7px; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s; color: #64748B; }
+    .toggle-option.active { background: linear-gradient(135deg, #F59E0B, #FB923C); color: #060B14; font-weight: 700; }
+
+    .money-back { background: rgba(52,211,153,0.08); border: 1px solid rgba(52,211,153,0.2); border-radius: 10px; }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header style="background: rgba(6,11,20,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(245,158,11,0.08);" class="fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+    <a href="20260610-index.html" class="flex items-center gap-3" style="text-decoration: none;">
+      <div class="grad-gold flex items-center justify-center rounded-lg" style="width:36px;height:36px;">
+        <span style="color:#060B14;font-weight:800;font-family:'Space Grotesk',sans-serif;font-size:15px;">DE</span>
+      </div>
+      <span style="color:#F1F5F9;font-weight:700;font-size:18px;font-family:'Space Grotesk',sans-serif;">DistressedEdge</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-1">
+      <a href="20260610-index.html" class="nav-link">首页</a>
+      <a href="20260610-dashboard.html" class="nav-link">资产库</a>
+      <a href="20260610-pricing.html" class="nav-link active">定价</a>
+      <a href="20260610-about.html" class="nav-link">关于</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="20260610-dashboard.html" class="btn-outline" style="padding:8px 18px;font-size:13px;">免费试用</a>
+      <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#F59E0B,#FB923C);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#060B14;cursor:pointer;">B</div>
+    </div>
+  </div>
+</header>
+
+<!-- Page content -->
+<main style="padding-top: 80px;">
+
+  <!-- Hero -->
+  <section class="hero-grid py-20 px-4 text-center">
+    <div class="max-w-3xl mx-auto">
+      <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2);border-radius:20px;padding:6px 16px;font-size:13px;color:#F59E0B;font-weight:500;margin-bottom:24px;">
+        <span>简单透明，按月订阅，随时取消</span>
+      </div>
+      <h1 style="font-size:clamp(2rem,5vw,3.5rem);font-weight:800;line-height:1.15;margin-bottom:20px;">
+        选择适合你的<br/><span class="text-grad">情报订阅方案</span>
+      </h1>
+      <p style="font-size:18px;color:#94A3B8;line-height:1.7;margin-bottom:36px;">
+        无论你是刚起步的散户还是寻找下一个商用大单的机构投资人，<br class="hidden md:block"/>DistressedEdge 都有对应的方案。
+      </p>
+      <!-- Billing toggle -->
+      <div style="display:flex;align-items:center;justify-content:center;gap:12px;">
+        <div class="toggle-btn" id="billingToggle">
+          <div class="toggle-option active" onclick="setBilling('monthly',this)">月付</div>
+          <div class="toggle-option" onclick="setBilling('annual',this)">年付</div>
+        </div>
+        <span style="background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.2);color:#34D399;font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px;">年付省 2 个月</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Cards -->
+  <section class="py-4 pb-20 px-4">
+    <div class="max-w-5xl mx-auto grid md:grid-cols-3 gap-6 items-start">
+
+      <!-- Free -->
+      <div class="glass-card rounded-2xl p-8 flex flex-col">
+        <div style="margin-bottom:24px;">
+          <div class="price-ring grad-gold mb-4" style="background:rgba(100,116,139,0.15);border:1px solid rgba(100,116,139,0.2);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3 style="font-size:22px;font-weight:700;color:#E2E8F0;margin-bottom:6px;">Free</h3>
+          <p style="color:#64748B;font-size:14px;line-height:1.5;">试试看。每周精选 5 条，感受困境资产情报的价值。</p>
+        </div>
+        <div style="margin-bottom:28px;">
+          <div style="display:flex;align-items:baseline;gap:4px;">
+            <span style="font-size:42px;font-weight:800;color:#94A3B8;">$0</span>
+            <span style="color:#64748B;font-size:15px;">/ 月</span>
+          </div>
+          <p style="color:#475569;font-size:13px;margin-top:4px;">永久免费，无需信用卡</p>
+        </div>
+        <a href="20260610-dashboard.html" class="btn-ghost w-full justify-center mb-6">免费开始</a>
+        <div style="flex:1;">
+          <p style="font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:#475569;font-weight:600;margin-bottom:12px;">包含功能</p>
+          <div class="check-item"><span class="check-yes">✓</span><span style="font-size:14px;color:#94A3B8;">每周 5 条新增资产推送</span></div>
+          <div class="check-item"><span class="check-yes">✓</span><span style="font-size:14px;color:#94A3B8;">Tax Sale 基础数据（安省）</span></div>
+          <div class="check-item"><span class="check-yes">✓</span><span style="font-size:14px;color:#94A3B8;">AI 评分查看（仅 Top 5）</span></div>
+          <div class="check-item"><span class="check-yes">✓</span><span style="font-size:14px;color:#94A3B8;">基础筛选（省份 + 类别）</span></div>
+          <div class="check-item"><span class="check-no">✗</span><span style="font-size:14px;color:#475569;">实时 Alert 推送</span></div>
+          <div class="check-item"><span class="check-no">✗</span><span style="font-size:14px;color:#475569;">Receivership 破产管理人数据</span></div>
+          <div class="check-item"><span class="check-no">✗</span><span style="font-size:14px;color:#475569;">价格区间筛选</span></div>
+          <div class="check-item"><span class="check-no">✗</span><span style="font-size:14px;color:#475569;">收藏 + 跟进状态管理</span></div>
+          <div class="check-item"><span class="check-no">✗</span><span style="font-size:14px;color:#475569;">数据 CSV 导出</span></div>
+        </div>
+      </div>
+
+      <!-- Pro (Featured) -->
+      <div class="glass-card-pro rounded-2xl p-8 flex flex-col relative" style="box-shadow: 0 0 40px rgba(245,158,11,0.12); transform: translateY(-8px);">
+        <div style="position:absolute;top:-14px;left:50%;transform:translateX(-50%);">
+          <span class="popular-badge">最受欢迎</span>
+        </div>
+        <div style="margin-bottom:24px;">
+          <div class="price-ring grad-gold mb-4">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#060B14" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <h3 style="font-size:22px;font-weight:700;color:#F59E0B;margin-bottom:6px;">Pro</h3>
+          <p style="color:#94A3B8;font-size:14px;line-height:1.5;">专业投资人的完整情报工具箱。实时 alert，全源数据，无上限。</p>
+        </div>
+        <div style="margin-bottom:28px;">
+          <div style="display:flex;align-items:baseline;gap:4px;">
+            <span id="proPrice" style="font-size:42px;font-weight:800;background:linear-gradient(135deg,#FCD34D,#F97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">$99</span>
+            <span style="color:#94A3B8;font-size:15px;">CAD / 月</span>
+          </div>
+          <p id="proSubtext" style="color:#64748B;font-size:13px;margin-top:4px;">月付，随时取消</p>
+        </div>
+        <a href="20260610-dashboard.html" class="btn-primary w-full justify-center mb-6">立即升级 Pro</a>
+        <div style="flex:1;">
+          <p style="font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:#F59E0B;font-weight:600;margin-bottom:12px;">包含 Free 全部 +</p>
+          <div class="check-item"><span class="check-yes">✓</span><span style="font-size:14px;color:#E2E8F0;font-weight:500;">无限资产浏览 & 筛选</span></div>
+          <div class="check-item"><span class="check-yes">✓</span><span style="font-size:14px;color:#E2E8F0;">Receivership 6 家破产管理人全源</span></div>
+          <div class="check-item"><span class="check-yes">✓</span><span style="font-size:14px;color:#E2E8F0;">高分资产实时 Email Alert（评分 >80）</span></div>
+          <div class="check-item"><span class="check-yes">✓</span><span style="font-size:14px;color:#E2E8F0;">价格区间 + 困境程度高级筛选</span></div>
+          <div class="check-item"><span class="check-yes">✓</span><span style="font-size:14px;color:#E2E8F0;">收藏夹 + 跟进状态管理（watching / contacted / passed）</span></div>
+          <div class="check-item"><span class="check-yes">✓</span><span style="font-size:14px;color:#E2E8F0;">每周一 Top 20 摘要邮件</span></div>
+          <div class="check-item"><span class="check-yes">✓</span><span style="font-size:14px;color:#E2E8F0;">历史数据（最近 12 个月）</span></div>
+          <div class="check-item"><span class="check-yes">✓</span><span style="font-size:14px;color:#E2E8F0;">数据 CSV 导出</span></div>
+          <div class="check-item"><span class="check-yes">✓</span><span style="font-size:14px;color:#E2E8F0;">BC / Alberta 省份数据（Q3 2026）</span></div>
+        </div>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="glass-card rounded-2xl p-8 flex flex-col">
+        <div style="margin-bottom:24px;">
+          <div class="price-ring mb-4" style="background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3 style="font-size:22px;font-weight:700;color:#E2E8F0;margin-bottom:6px;">Enterprise</h3>
+          <p style="color:#94A3B8;font-size:14px;line-height:1.5;">团队协作、API 对接、定制采集源。适合 brokerage 或基金团队。</p>
+        </div>
+        <div style="margin-bottom:28px;">
+          <div style="display:flex;align-items:baseline;gap:4px;">
+            <span style="font-size:42px;font-weight:800;color:#94A3B8;">定制</span>
+          </div>
+          <p style="color:#64748B;font-size:13px;margin-top:4px;">按团队规模和需求报价</p>
+        </div>
+        <a href="20260610-about.html" class="btn-ghost w-full justify-center mb-6">联系我们</a>
+        <div style="flex:1;">
+          <p style="font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:#475569;font-weight:600;margin-bottom:12px;">包含 Pro 全部 +</p>
+          <div class="check-item"><span class="check-yes">✓</span><span style="font-size:14px;color:#94A3B8;">多席位团队账号（5-50 人）</span></div>
+          <div class="check-item"><span class="check-yes">✓</span><span style="font-size:14px;color:#94A3B8;">REST API 数据对接（JSON feed）</span></div>
+          <div class="check-item"><span class="check-yes">✓</span><span style="font-size:14px;color:#94A3B8;">定制采集源（私下挂牌、法院公告）</span></div>
+          <div class="check-item"><span class="check-yes">✓</span><span style="font-size:14px;color:#94A3B8;">Webhook 推送到 Slack / Teams</span></div>
+          <div class="check-item"><span class="check-yes">✓</span><span style="font-size:14px;color:#94A3B8;">专属客户经理 + 优先支持 SLA</span></div>
+          <div class="check-item"><span class="check-yes">✓</span><span style="font-size:14px;color:#94A3B8;">全量历史数据导出</span></div>
+          <div class="check-item"><span class="check-yes">✓</span><span style="font-size:14px;color:#94A3B8;">白标 / 内部品牌选项（可询价）</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Money-back guarantee -->
+  <section class="px-4 pb-16">
+    <div class="max-w-2xl mx-auto money-back p-6 flex items-center gap-6 rounded-2xl">
+      <div style="width:56px;height:56px;border-radius:50%;background:rgba(52,211,153,0.12);border:1px solid rgba(52,211,153,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div>
+        <h4 style="font-size:16px;font-weight:700;color:#34D399;margin-bottom:4px;">14 天无理由退款保证</h4>
+        <p style="font-size:14px;color:#94A3B8;line-height:1.6;">订阅 Pro 后 14 天内，如果你觉得数据质量不够好，直接发邮件给我们，全额退款，无任何问题。我们对数据质量有信心。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Comparison Table -->
+  <section class="px-4 pb-20">
+    <div class="max-w-5xl mx-auto">
+      <h2 style="font-size:clamp(1.5rem,3vw,2rem);font-weight:800;text-align:center;margin-bottom:12px;">功能对比详情</h2>
+      <p style="color:#64748B;text-align:center;margin-bottom:40px;font-size:15px;">不确定选哪个？这张表帮你做决定。</p>
+
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <!-- Header -->
+        <div class="compare-row compare-header">
+          <div class="compare-cell feature" style="padding-top:20px;padding-bottom:20px;">功能</div>
+          <div class="compare-cell center free-h" style="padding-top:20px;padding-bottom:20px;">Free</div>
+          <div class="compare-cell center pro-h pro-col" style="padding-top:20px;padding-bottom:20px;">Pro</div>
+          <div class="compare-cell center ent-h" style="padding-top:20px;padding-bottom:20px;">Enterprise</div>
+        </div>
+
+        <!-- 数据覆盖 -->
+        <div class="compare-row" style="background:rgba(245,158,11,0.03);">
+          <div class="compare-cell" style="color:#F59E0B;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;" colspan="4">数据覆盖</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell feature">Tax Sale（安省）</div>
+          <div class="compare-cell center" style="color:#34D399;">✓</div>
+          <div class="compare-cell center pro-col" style="color:#34D399;">✓</div>
+          <div class="compare-cell center" style="color:#34D399;">✓</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell feature">Receivership（6 家破产管理人）</div>
+          <div class="compare-cell center" style="color:#475569;">—</div>
+          <div class="compare-cell center pro-col" style="color:#34D399;">✓</div>
+          <div class="compare-cell center" style="color:#34D399;">✓</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell feature">BC / Alberta 省份</div>
+          <div class="compare-cell center" style="color:#475569;">—</div>
+          <div class="compare-cell center pro-col" style="color:#F59E0B;font-size:12px;">Q3 2026</div>
+          <div class="compare-cell center" style="color:#34D399;">✓</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell feature">Power of Sale（MLS / 经纪人合作）</div>
+          <div class="compare-cell center" style="color:#475569;">—</div>
+          <div class="compare-cell center pro-col" style="color:#F59E0B;font-size:12px;">2026 H2</div>
+          <div class="compare-cell center" style="color:#F59E0B;font-size:12px;">定制</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell feature">定制采集源（法院公告等）</div>
+          <div class="compare-cell center" style="color:#475569;">—</div>
+          <div class="compare-cell center pro-col" style="color:#475569;">—</div>
+          <div class="compare-cell center" style="color:#34D399;">✓</div>
+        </div>
+
+        <!-- 每日资产数量 -->
+        <div class="compare-row" style="background:rgba(245,158,11,0.03);">
+          <div class="compare-cell" style="color:#F59E0B;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">访问限制</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell feature">每周可查看资产数</div>
+          <div class="compare-cell center" style="color:#94A3B8;">5 条</div>
+          <div class="compare-cell center pro-col" style="color:#34D399;font-weight:600;">无限制</div>
+          <div class="compare-cell center" style="color:#34D399;font-weight:600;">无限制</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell feature">历史数据查看</div>
+          <div class="compare-cell center" style="color:#475569;">—</div>
+          <div class="compare-cell center pro-col" style="color:#94A3B8;">12 个月</div>
+          <div class="compare-cell center" style="color:#34D399;">全量</div>
+        </div>
+
+        <!-- AI 功能 -->
+        <div class="compare-row" style="background:rgba(245,158,11,0.03);">
+          <div class="compare-cell" style="color:#F59E0B;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">AI 功能</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell feature">AI 评分查看</div>
+          <div class="compare-cell center" style="color:#94A3B8;">仅 Top 5</div>
+          <div class="compare-cell center pro-col" style="color:#34D399;">全部</div>
+          <div class="compare-cell center" style="color:#34D399;">全部</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell feature">困境信号详情</div>
+          <div class="compare-cell center" style="color:#475569;">—</div>
+          <div class="compare-cell center pro-col" style="color:#34D399;">✓</div>
+          <div class="compare-cell center" style="color:#34D399;">✓</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell feature">买家 Profile 个性化评分</div>
+          <div class="compare-cell center" style="color:#475569;">—</div>
+          <div class="compare-cell center pro-col" style="color:#34D399;">✓</div>
+          <div class="compare-cell center" style="color:#34D399;">✓</div>
+        </div>
+
+        <!-- 通知 -->
+        <div class="compare-row" style="background:rgba(245,158,11,0.03);">
+          <div class="compare-cell" style="color:#F59E0B;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">通知 & 推送</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell feature">每周 Digest Email</div>
+          <div class="compare-cell center" style="color:#94A3B8;">5 条版</div>
+          <div class="compare-cell center pro-col" style="color:#34D399;">Top 20</div>
+          <div class="compare-cell center" style="color:#34D399;">自定义</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell feature">高分实时 Alert（评分 >80）</div>
+          <div class="compare-cell center" style="color:#475569;">—</div>
+          <div class="compare-cell center pro-col" style="color:#34D399;">Email</div>
+          <div class="compare-cell center" style="color:#34D399;">Email + Webhook</div>
+        </div>
+
+        <!-- 协作 & 导出 -->
+        <div class="compare-row" style="background:rgba(245,158,11,0.03);">
+          <div class="compare-cell" style="color:#F59E0B;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">协作 & 导出</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell feature">收藏 + 跟进状态</div>
+          <div class="compare-cell center" style="color:#475569;">—</div>
+          <div class="compare-cell center pro-col" style="color:#34D399;">✓</div>
+          <div class="compare-cell center" style="color:#34D399;">✓ 多席位共享</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell feature">CSV 导出</div>
+          <div class="compare-cell center" style="color:#475569;">—</div>
+          <div class="compare-cell center pro-col" style="color:#34D399;">✓</div>
+          <div class="compare-cell center" style="color:#34D399;">✓</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell feature">REST API 接入</div>
+          <div class="compare-cell center" style="color:#475569;">—</div>
+          <div class="compare-cell center pro-col" style="color:#475569;">—</div>
+          <div class="compare-cell center" style="color:#34D399;">✓</div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell feature">多席位团队账号</div>
+          <div class="compare-cell center" style="color:#475569;">—</div>
+          <div class="compare-cell center pro-col" style="color:#475569;">—</div>
+          <div class="compare-cell center" style="color:#34D399;">5–50 人</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Proof -->
+  <section class="px-4 pb-20" style="background: rgba(17,29,51,0.3); padding-top: 60px; padding-bottom: 60px;">
+    <div class="max-w-5xl mx-auto">
+      <h2 style="font-size:clamp(1.4rem,3vw,2rem);font-weight:800;text-align:center;margin-bottom:40px;">他们在用 Pro 发现什么</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <div class="glass-card rounded-xl p-6">
+          <div style="display:flex;gap:2px;margin-bottom:12px;">
+            <span style="color:#F59E0B;">★★★★★</span>
+          </div>
+          <p style="font-size:14px;color:#94A3B8;line-height:1.7;margin-bottom:16px;">"以前每周要手动刷 KSV 和 Deloitte 的网站，现在周一早上收到邮件，直接看 Top 20，节省了至少 3 小时。"</p>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#F59E0B,#FB923C);display:flex;align-items:center;justify-content:center;font-weight:700;color:#060B14;font-size:14px;">李</div>
+            <div>
+              <p style="font-size:13px;font-weight:600;color:#E2E8F0;">李先生</p>
+              <p style="font-size:12px;color:#475569;">商用地产投资人，多伦多</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-xl p-6" style="border-color: rgba(245,158,11,0.25);">
+          <div style="display:flex;gap:2px;margin-bottom:12px;">
+            <span style="color:#F59E0B;">★★★★★</span>
+          </div>
+          <p style="font-size:14px;color:#94A3B8;line-height:1.7;margin-bottom:16px;">"通过实时 Alert，我比其他买家早 2 天看到了 Thunder Bay 那个 motel receivership。这 2 天就是竞争优势。"</p>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#8B5CF6,#6366F1);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:14px;">W</div>
+            <div>
+              <p style="font-size:13px;font-weight:600;color:#E2E8F0;">W. Chen</p>
+              <p style="font-size:12px;color:#475569;">Bridgefar 商业地产，多伦多</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-xl p-6">
+          <div style="display:flex;gap:2px;margin-bottom:12px;">
+            <span style="color:#F59E0B;">★★★★☆</span>
+          </div>
+          <p style="font-size:14px;color:#94A3B8;line-height:1.7;margin-bottom:16px;">"我主要看 tax sale。以前 OntarioTaxSales.ca 的格式很乱，现在 AI 帮我统一整理，还能按最低投标价排序，很实用。"</p>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#34D399,#10B981);display:flex;align-items:center;justify-content:center;font-weight:700;color:#060B14;font-size:14px;">张</div>
+            <div>
+              <p style="font-size:13px;font-weight:600;color:#E2E8F0;">张女士</p>
+              <p style="font-size:12px;color:#475569;">Tax Sale 散户投资人，Hamilton</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="px-4 py-20">
+    <div class="max-w-3xl mx-auto">
+      <h2 style="font-size:clamp(1.5rem,3vw,2rem);font-weight:800;text-align:center;margin-bottom:12px;">常见问题</h2>
+      <p style="color:#64748B;text-align:center;margin-bottom:48px;font-size:15px;">还有疑问？发邮件给我们 support@distressededge.ca</p>
+
+      <div id="faqList">
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>数据更新频率是多少？跟官方网站有多少延迟？</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            我们的采集器每天运行一次，通常在凌晨 2-4 点（EST）。Tax sale 数据（OntarioTaxSales.ca）约有 2-6 小时延迟；Receivership 数据（KSV / Deloitte 等）约有 12-24 小时延迟，因为这类网站有时更新不规律。实时 Alert 是在我们系统检测到新增高分资产后的 30 分钟内推送，而非官网发布后立即推送。
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>AI 评分是怎么计算的？可以信任吗？</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            AI 评分（0-100）综合考虑以下维度：(1) 困境程度——税款拖欠金额、receivership 状态、是否 as-is where-is；(2) 价格折扣——要价/最低投标价 vs MPAC 评估价的折扣比例；(3) 与你的买家 Profile 匹配度（地区、资产类别、价格区间）；(4) 资产流动性——城市规模、资产类型。评分仅供参考，不构成投资建议。高评分说明这个资产值得你花时间深入尽调，但最终决策请结合实地勘查、法律咨询。
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>我订阅后随时可以取消吗？</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            可以。在设置页面点"取消订阅"即可，当前计费周期结束前仍可使用 Pro 功能，不会立即降级。年付订阅在首 14 天内可申请全额退款；14 天后取消，当年剩余月份不退款，但当前计费期结束前仍可使用。
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>Free 版够用吗？什么时候该升级 Pro？</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            Free 版适合你刚开始探索困境资产投资，想先看看有什么机会。当你开始认真考虑出价，或者错过了一个高分资产之后，升级 Pro 才有最大价值。具体来说：如果你关注 receivership（破产管理人）资产，或想看 BC/AB 省的机会，Free 版是看不到的，需要升级。
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>你们有哪些数据来源？数据合法吗？</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            当前数据来源均为法定公开信息：Tax Sale 来自 OntarioTaxSales.ca 和各市政官网（依法公告的公共采购信息）；Receivership 来自 KSV、Deloitte、FTI、Alvarez & Marsal、MNP、Richter 等破产管理人公司的公开 engagement 页面；这些信息都是法律要求对外公示的，不存在侵权问题。详细说明见<a href="20260610-about.html" style="color:#F59E0B;text-decoration:none;">关于页面</a>。
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>支持哪些支付方式？</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            支持所有主流信用卡和借记卡（Visa / Mastercard / American Express），通过 Stripe 处理。目前不支持支付宝、微信支付或 e-Transfer。Enterprise 可以走发票+银行转账。
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>我是 brokerage / 基金，想给整个团队用，怎么谈？</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            发邮件到 enterprise@distressededge.ca，告诉我们团队人数、主要关注的省份和资产类别、是否需要 API 对接，我们会在 24 小时内回复并提供定制方案报价。Enterprise 方案通常包含多席位共享、REST API、Webhook 推送到 Slack/Teams、专属客户经理等。
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="px-4 pb-24 text-center">
+    <div class="max-w-2xl mx-auto glass-card rounded-2xl p-12">
+      <div style="font-size:48px;margin-bottom:16px;">🏗️</div>
+      <h2 style="font-size:clamp(1.5rem,3vw,2rem);font-weight:800;margin-bottom:12px;">现在就开始，<span class="text-grad">免费的</span></h2>
+      <p style="color:#64748B;font-size:16px;line-height:1.7;margin-bottom:32px;">
+        注册免费账号，立即看到本周最新的困境资产机会。<br/>不需要信用卡，不需要和经纪人打电话。
+      </p>
+      <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+        <a href="20260610-dashboard.html" class="btn-primary" style="font-size:16px;padding:14px 32px;">免费注册开始</a>
+        <a href="20260610-about.html" class="btn-outline" style="font-size:16px;padding:14px 32px;">了解数据来源</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer style="border-top: 1px solid rgba(245,158,11,0.08); padding: 40px 16px;">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-8">
+    <div>
+      <div class="flex items-center gap-3 mb-3">
+        <div class="grad-gold flex items-center justify-center rounded-lg" style="width:28px;height:28px;">
+          <span style="color:#060B14;font-weight:800;font-size:11px;font-family:'Space Grotesk',sans-serif;">DE</span>
+        </div>
+        <span style="color:#F1F5F9;font-weight:700;font-size:15px;font-family:'Space Grotesk',sans-serif;">DistressedEdge</span>
+      </div>
+      <p style="color:#475569;font-size:13px;max-width:280px;line-height:1.6;">加拿大困境资产情报 SaaS。专为华人投资人打造。</p>
+    </div>
+    <div class="flex gap-12">
+      <div>
+        <p style="font-size:12px;font-weight:600;color:#64748B;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px;">产品</p>
+        <div class="flex flex-col gap-2">
+          <a href="20260610-dashboard.html" style="color:#94A3B8;font-size:13px;text-decoration:none;">资产库</a>
+          <a href="20260610-pricing.html" style="color:#F59E0B;font-size:13px;text-decoration:none;">定价</a>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:12px;font-weight:600;color:#64748B;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px;">公司</p>
+        <div class="flex flex-col gap-2">
+          <a href="20260610-about.html" style="color:#94A3B8;font-size:13px;text-decoration:none;">关于</a>
+          <a href="20260610-index.html" style="color:#94A3B8;font-size:13px;text-decoration:none;">首页</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto mt-8 pt-6" style="border-top:1px solid rgba(255,255,255,0.05);">
+    <p style="color:#334155;font-size:12px;">© 2026 DistressedEdge. All rights reserved. 数据仅供参考，不构成投资建议。</p>
+  </div>
+</footer>
+
+<script>
+  function toggleFaq(el) {
+    const isOpen = el.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(item => item.classList.remove('open'));
+    if (!isOpen) el.classList.add('open');
+  }
+
+  function setBilling(type, el) {
+    document.querySelectorAll('.toggle-option').forEach(o => o.classList.remove('active'));
+    el.classList.add('active');
+    const proPrice = document.getElementById('proPrice');
+    const proSubtext = document.getElementById('proSubtext');
+    if (type === 'annual') {
+      proPrice.textContent = '$82';
+      proSubtext.textContent = '年付 $982 CAD，相当于打 8.3 折';
+    } else {
+      proPrice.textContent = '$99';
+      proSubtext.textContent = '月付，随时取消';
+    }
+  }
+</script>
+
+</body>
+</html>

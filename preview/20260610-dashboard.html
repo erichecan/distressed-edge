@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>资产库 — DistressedEdge</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { background: #060B14; font-family: 'Inter', sans-serif; color: #E2E8F0; }
+    .font-heading { font-family: 'Space Grotesk', sans-serif; }
+    .grad-gold { background: linear-gradient(135deg, #F59E0B, #FB923C); }
+    .text-grad { background: linear-gradient(135deg, #FCD34D, #F97316); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .nav-link { color: #94A3B8; font-size: 14px; transition: color 0.2s; text-decoration: none; }
+    .nav-link:hover, .nav-link.active { color: #F59E0B; }
+    .btn-primary { background: linear-gradient(135deg, #F59E0B, #FB923C); color: #060B14; font-weight: 600; padding: 12px 28px; border-radius: 8px; font-size: 15px; text-decoration: none; display: inline-block; transition: opacity 0.2s; }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-outline { border: 1px solid rgba(245,158,11,0.5); color: #F59E0B; padding: 8px 18px; border-radius: 8px; font-size: 14px; text-decoration: none; display: inline-block; transition: background 0.2s; }
+    .btn-outline:hover { background: rgba(245,158,11,0.08); }
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 9999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .tag-tax { background: rgba(239,68,68,0.12); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.2); }
+    .tag-recv { background: rgba(245,158,11,0.12); color: #FDE68A; border: 1px solid rgba(245,158,11,0.2); }
+    .tag-pos { background: rgba(139,92,246,0.12); color: #C4B5FD; border: 1px solid rgba(139,92,246,0.2); }
+    .tag-type-hotel { background: rgba(245,158,11,0.1); color: #FCD34D; }
+    .tag-type-ind { background: rgba(59,130,246,0.1); color: #93C5FD; }
+    .tag-type-res { background: rgba(34,197,94,0.1); color: #86EFAC; }
+    .tag-type-com { background: rgba(168,85,247,0.1); color: #D8B4FE; }
+    .tag-type-land { background: rgba(20,184,166,0.1); color: #5EEAD4; }
+    .asset-card { background: #111D33; border: 1px solid rgba(245,158,11,0.08); border-radius: 12px; padding: 20px; transition: all 0.2s; text-decoration: none; display: block; color: inherit; }
+    .asset-card:hover { border-color: rgba(245,158,11,0.3); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+    .score-ring { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; flex-shrink: 0; }
+    .score-high { background: rgba(34,197,94,0.12); border: 2px solid rgba(34,197,94,0.35); color: #86EFAC; }
+    .score-mid { background: rgba(245,158,11,0.12); border: 2px solid rgba(245,158,11,0.35); color: #FDE68A; }
+    .score-low { background: rgba(100,116,139,0.12); border: 2px solid rgba(100,116,139,0.25); color: #94A3B8; }
+    .filter-select { background: #111D33; border: 1px solid rgba(245,158,11,0.12); color: #CBD5E1; padding: 9px 14px; border-radius: 8px; font-size: 14px; outline: none; cursor: pointer; min-width: 130px; }
+    .filter-select:focus { border-color: rgba(245,158,11,0.4); }
+    .filter-bar { background: rgba(13,21,38,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(245,158,11,0.08); position: sticky; top: 72px; z-index: 40; }
+    .urgency-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .urgent { background: #EF4444; box-shadow: 0 0 6px rgba(239,68,68,0.6); }
+    .normal { background: #F59E0B; }
+    .ok { background: #22C55E; }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header style="background: rgba(6,11,20,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(245,158,11,0.08);" class="fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="20260610-index.html" class="flex items-center gap-3">
+      <div class="grad-gold w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0">
+        <span class="font-heading font-bold text-sm" style="color:#060B14;">DE</span>
+      </div>
+      <span class="font-heading font-semibold text-lg text-white">DistressedEdge</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8">
+      <a href="20260610-index.html" class="nav-link">首页</a>
+      <a href="20260610-dashboard.html" class="nav-link active">资产库</a>
+      <a href="20260610-pricing.html" class="nav-link">定价</a>
+      <a href="20260610-about.html" class="nav-link">关于</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="20260610-pricing.html" class="btn-outline">升级 Pro</a>
+      <div class="w-9 h-9 rounded-full grad-gold flex items-center justify-center cursor-pointer">
+        <span class="font-heading font-bold text-sm" style="color:#060B14;">W</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== PAGE HEADER ===== -->
+<div class="pt-20">
+  <div style="background: #0D1526; border-bottom: 1px solid rgba(245,158,11,0.08);" class="px-6 py-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div>
+        <h1 class="font-heading font-bold text-white text-2xl mb-1">困境资产库</h1>
+        <p class="text-slate-500 text-sm">共 <span style="color:#F59E0B;">1,247</span> 条活跃资产 · 最后更新：2026-06-10 06:30 EST</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-slate-500 text-sm">排序：</span>
+        <select class="filter-select" style="min-width: 140px;">
+          <option>AI 评分（高→低）</option>
+          <option>最近添加</option>
+          <option>截止日期最近</option>
+          <option>价格（低→高）</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FILTER BAR ===== -->
+<div class="filter-bar px-6 py-4">
+  <div class="max-w-7xl mx-auto flex flex-wrap items-center gap-3">
+    <span class="text-slate-500 text-sm font-medium">筛选：</span>
+    <select class="filter-select">
+      <option value="">所有省份</option>
+      <option value="ON" selected>安省 (ON)</option>
+      <option value="BC">BC 省</option>
+      <option value="AB">Alberta</option>
+      <option value="QC">Quebec</option>
+      <option value="MB">Manitoba</option>
+    </select>
+    <select class="filter-select">
+      <option value="">所有类型</option>
+      <option value="hotel">酒店 / Motel</option>
+      <option value="industrial">工业 / 厂房</option>
+      <option value="residential">住宅</option>
+      <option value="commercial">商用办公</option>
+      <option value="land">土地</option>
+    </select>
+    <select class="filter-select">
+      <option value="">所有困境来源</option>
+      <option value="tax_sale">Tax Sale</option>
+      <option value="receivership">Receivership</option>
+      <option value="power_of_sale">Power of Sale</option>
+      <option value="estate">Estate Sale</option>
+    </select>
+    <select class="filter-select">
+      <option value="">不限价格</option>
+      <option value="0-500k">$0 – $500K</option>
+      <option value="500k-1m">$500K – $1M</option>
+      <option value="1m-3m">$1M – $3M</option>
+      <option value="3m+">$3M+</option>
+    </select>
+    <button style="background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.2); color: #F59E0B; padding: 9px 16px; border-radius: 8px; font-size: 13px; cursor: pointer;">
+      重置筛选
+    </button>
+    <span class="text-slate-600 text-sm ml-auto hidden md:block">显示 8 / 1,247 条</span>
+  </div>
+</div>
+
+<!-- ===== ASSET GRID ===== -->
+<main class="max-w-7xl mx-auto px-6 py-8">
+  <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-5">
+
+    <!-- Card 1: Thunder Bay Motel (Score 91) -->
+    <a href="20260610-detail.html" class="asset-card">
+      <div class="flex items-start justify-between mb-4">
+        <div class="flex-1 pr-3">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="badge tag-recv">⚖️ Receivership</span>
+            <span class="badge tag-type-hotel">🏨 酒店/Motel</span>
+          </div>
+          <div class="font-heading font-semibold text-white text-base leading-snug">Thunder Bay Hillcrest Motel</div>
+          <div class="flex items-center gap-2 mt-1">
+            <div class="urgency-dot urgent"></div>
+            <span class="text-slate-500 text-sm">📍 Thunder Bay, ON · KSV Advisory</span>
+          </div>
+        </div>
+        <div class="score-ring score-high">91</div>
+      </div>
+      <div style="background: rgba(245,158,11,0.05); border: 1px solid rgba(245,158,11,0.12); border-radius: 8px;" class="p-3 mb-4">
+        <div class="text-xs text-slate-500 mb-1">AI 困境信号</div>
+        <div class="text-xs text-amber-300 leading-relaxed">as-is where-is · receiver appointed · Court Order No. 2026-0411 · 46 units</div>
+      </div>
+      <div class="grid grid-cols-3 gap-3">
+        <div>
+          <div class="text-slate-600 text-xs">最低投标价</div>
+          <div class="font-heading font-semibold text-white text-sm mt-0.5">$680,000</div>
+        </div>
+        <div>
+          <div class="text-slate-600 text-xs">评估价</div>
+          <div class="font-heading font-semibold text-white text-sm mt-0.5">$1,140,000</div>
+        </div>
+        <div>
+          <div class="text-slate-600 text-xs">截止日期</div>
+          <div class="text-red-400 font-semibold text-sm mt-0.5">07月03日 ⚡</div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Card 2: Barrie Hotel (Score 87) -->
+    <a href="20260610-detail.html" class="asset-card">
+      <div class="flex items-start justify-between mb-4">
+        <div class="flex-1 pr-3">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="badge tag-recv">⚖️ Receivership</span>
+            <span class="badge tag-type-hotel">🏨 酒店</span>
+          </div>
+          <div class="font-heading font-semibold text-white text-base leading-snug">Barrie Inn & Suites, 89 rooms</div>
+          <div class="flex items-center gap-2 mt-1">
+            <div class="urgency-dot normal"></div>
+            <span class="text-slate-500 text-sm">📍 Barrie, ON · Deloitte Restructuring</span>
+          </div>
+        </div>
+        <div class="score-ring score-high">87</div>
+      </div>
+      <div style="background: rgba(245,158,11,0.05); border: 1px solid rgba(245,158,11,0.12); border-radius: 8px;" class="p-3 mb-4">
+        <div class="text-xs text-slate-500 mb-1">AI 困境信号</div>
+        <div class="text-xs text-amber-300 leading-relaxed">power of sale · mortgage default · flagged Comfort Inn · brand flag at risk</div>
+      </div>
+      <div class="grid grid-cols-3 gap-3">
+        <div>
+          <div class="text-slate-600 text-xs">要价</div>
+          <div class="font-heading font-semibold text-white text-sm mt-0.5">$2,800,000</div>
+        </div>
+        <div>
+          <div class="text-slate-600 text-xs">资产类型</div>
+          <div class="text-amber-400 font-semibold text-sm mt-0.5">限牌酒店</div>
+        </div>
+        <div>
+          <div class="text-slate-600 text-xs">截止日期</div>
+          <div class="text-amber-400 font-semibold text-sm mt-0.5">07月28日</div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Card 3: Hamilton Office (Score 79) -->
+    <a href="20260610-detail.html" class="asset-card">
+      <div class="flex items-start justify-between mb-4">
+        <div class="flex-1 pr-3">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="badge tag-recv">⚖️ Receivership</span>
+            <span class="badge tag-type-com">🏢 商用办公</span>
+          </div>
+          <div class="font-heading font-semibold text-white text-base leading-snug">Hamilton Office Complex, 3 floors</div>
+          <div class="flex items-center gap-2 mt-1">
+            <div class="urgency-dot normal"></div>
+            <span class="text-slate-500 text-sm">📍 Hamilton, ON · FTI Consulting</span>
+          </div>
+        </div>
+        <div class="score-ring score-high">79</div>
+      </div>
+      <div style="background: rgba(245,158,11,0.05); border: 1px solid rgba(245,158,11,0.12); border-radius: 8px;" class="p-3 mb-4">
+        <div class="text-xs text-slate-500 mb-1">AI 困境信号</div>
+        <div class="text-xs text-amber-300 leading-relaxed">receiver appointed · vacant possession · corporate insolvency · 3 floors 18,000 sqft</div>
+      </div>
+      <div class="grid grid-cols-3 gap-3">
+        <div>
+          <div class="text-slate-600 text-xs">要价</div>
+          <div class="font-heading font-semibold text-white text-sm mt-0.5">$3,400,000</div>
+        </div>
+        <div>
+          <div class="text-slate-600 text-xs">面积</div>
+          <div class="text-blue-400 font-semibold text-sm mt-0.5">18,000 sqft</div>
+        </div>
+        <div>
+          <div class="text-slate-600 text-xs">截止日期</div>
+          <div class="text-amber-400 font-semibold text-sm mt-0.5">08月05日</div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Card 4: Mississauga Industrial (Score 74) -->
+    <a href="20260610-detail.html" class="asset-card">
+      <div class="flex items-start justify-between mb-4">
+        <div class="flex-1 pr-3">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="badge tag-tax">🏛️ Tax Sale</span>
+            <span class="badge tag-type-ind">🏭 工业厂房</span>
+          </div>
+          <div class="font-heading font-semibold text-white text-base leading-snug">Mississauga Industrial Unit 4A</div>
+          <div class="flex items-center gap-2 mt-1">
+            <div class="urgency-dot normal"></div>
+            <span class="text-slate-500 text-sm">📍 Mississauga, ON · City of Mississauga</span>
+          </div>
+        </div>
+        <div class="score-ring score-mid">74</div>
+      </div>
+      <div style="background: rgba(59,130,246,0.05); border: 1px solid rgba(59,130,246,0.1); border-radius: 8px;" class="p-3 mb-4">
+        <div class="text-xs text-slate-500 mb-1">AI 困境信号</div>
+        <div class="text-xs text-blue-300 leading-relaxed">tax arrears 4 years · municipal lien · industrial zoning M2 · clear title on payment</div>
+      </div>
+      <div class="grid grid-cols-3 gap-3">
+        <div>
+          <div class="text-slate-600 text-xs">最低投标价</div>
+          <div class="font-heading font-semibold text-white text-sm mt-0.5">$1,200,000</div>
+        </div>
+        <div>
+          <div class="text-slate-600 text-xs">评估价</div>
+          <div class="font-heading font-semibold text-white text-sm mt-0.5">$1,950,000</div>
+        </div>
+        <div>
+          <div class="text-slate-600 text-xs">截止日期</div>
+          <div class="text-amber-400 font-semibold text-sm mt-0.5">07月18日</div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Card 5: Ottawa Retail (Score 72) -->
+    <a href="20260610-detail.html" class="asset-card">
+      <div class="flex items-start justify-between mb-4">
+        <div class="flex-1 pr-3">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="badge tag-recv">⚖️ Receivership</span>
+            <span class="badge tag-type-com">🏪 零售商用</span>
+          </div>
+          <div class="font-heading font-semibold text-white text-base leading-snug">Ottawa Retail Strip Plaza, 6 units</div>
+          <div class="flex items-center gap-2 mt-1">
+            <div class="urgency-dot ok"></div>
+            <span class="text-slate-500 text-sm">📍 Ottawa, ON · MNP Ltd</span>
+          </div>
+        </div>
+        <div class="score-ring score-mid">72</div>
+      </div>
+      <div style="background: rgba(245,158,11,0.05); border: 1px solid rgba(245,158,11,0.12); border-radius: 8px;" class="p-3 mb-4">
+        <div class="text-xs text-slate-500 mb-1">AI 困境信号</div>
+        <div class="text-xs text-amber-300 leading-relaxed">corporate receivership · partially vacant · anchor tenant departed · redevelopment potential</div>
+      </div>
+      <div class="grid grid-cols-3 gap-3">
+        <div>
+          <div class="text-slate-600 text-xs">要价</div>
+          <div class="font-heading font-semibold text-white text-sm mt-0.5">$4,100,000</div>
+        </div>
+        <div>
+          <div class="text-slate-600 text-xs">面积</div>
+          <div class="text-blue-400 font-semibold text-sm mt-0.5">24,500 sqft</div>
+        </div>
+        <div>
+          <div class="text-slate-600 text-xs">截止日期</div>
+          <div class="text-green-400 font-semibold text-sm mt-0.5">08月30日</div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Card 6: Toronto House Power of Sale (Score 61) -->
+    <a href="20260610-detail.html" class="asset-card">
+      <div class="flex items-start justify-between mb-4">
+        <div class="flex-1 pr-3">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="badge tag-pos">⚡ Power of Sale</span>
+            <span class="badge tag-type-res">🏠 住宅</span>
+          </div>
+          <div class="font-heading font-semibold text-white text-base leading-snug">296 Dundas St W, Detached House</div>
+          <div class="flex items-center gap-2 mt-1">
+            <div class="urgency-dot normal"></div>
+            <span class="text-slate-500 text-sm">📍 Toronto, ON · Alvarez & Marsal</span>
+          </div>
+        </div>
+        <div class="score-ring score-mid">61</div>
+      </div>
+      <div style="background: rgba(139,92,246,0.05); border: 1px solid rgba(139,92,246,0.1); border-radius: 8px;" class="p-3 mb-4">
+        <div class="text-xs text-slate-500 mb-1">AI 困境信号</div>
+        <div class="text-xs text-purple-300 leading-relaxed">mortgage default · power of sale proceedings · 3-bed 2-bath · sold as-is</div>
+      </div>
+      <div class="grid grid-cols-3 gap-3">
+        <div>
+          <div class="text-slate-600 text-xs">要价</div>
+          <div class="font-heading font-semibold text-white text-sm mt-0.5">$895,000</div>
+        </div>
+        <div>
+          <div class="text-slate-600 text-xs">评估价</div>
+          <div class="font-heading font-semibold text-white text-sm mt-0.5">$980,000</div>
+        </div>
+        <div>
+          <div class="text-slate-600 text-xs">截止日期</div>
+          <div class="text-amber-400 font-semibold text-sm mt-0.5">07月22日</div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Card 7: Sudbury Land (Score 55) -->
+    <a href="20260610-detail.html" class="asset-card">
+      <div class="flex items-start justify-between mb-4">
+        <div class="flex-1 pr-3">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="badge tag-tax">🏛️ Tax Sale</span>
+            <span class="badge tag-type-land">🌿 开发用地</span>
+          </div>
+          <div class="font-heading font-semibold text-white text-base leading-snug">Greater Sudbury Vacant Land 2.4 ac</div>
+          <div class="flex items-center gap-2 mt-1">
+            <div class="urgency-dot ok"></div>
+            <span class="text-slate-500 text-sm">📍 Sudbury, ON · City of Greater Sudbury</span>
+          </div>
+        </div>
+        <div class="score-ring score-low">55</div>
+      </div>
+      <div style="background: rgba(20,184,166,0.05); border: 1px solid rgba(20,184,166,0.1); border-radius: 8px;" class="p-3 mb-4">
+        <div class="text-xs text-slate-500 mb-1">AI 困境信号</div>
+        <div class="text-xs text-teal-300 leading-relaxed">tax arrears 6 years · commercial zoning C1 · 2.4 acres · city core adjacent</div>
+      </div>
+      <div class="grid grid-cols-3 gap-3">
+        <div>
+          <div class="text-slate-600 text-xs">最低投标价</div>
+          <div class="font-heading font-semibold text-white text-sm mt-0.5">$285,000</div>
+        </div>
+        <div>
+          <div class="text-slate-600 text-xs">面积</div>
+          <div class="text-teal-400 font-semibold text-sm mt-0.5">2.4 英亩</div>
+        </div>
+        <div>
+          <div class="text-slate-600 text-xs">截止日期</div>
+          <div class="text-green-400 font-semibold text-sm mt-0.5">09月12日</div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Card 8: Brampton Condo (Score 58) -->
+    <a href="20260610-detail.html" class="asset-card">
+      <div class="flex items-start justify-between mb-4">
+        <div class="flex-1 pr-3">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="badge tag-pos">⚡ Power of Sale</span>
+            <span class="badge tag-type-res">🏘️ 住宅 Condo</span>
+          </div>
+          <div class="font-heading font-semibold text-white text-base leading-snug">Brampton Condo Unit 802, 2+1 Bed</div>
+          <div class="flex items-center gap-2 mt-1">
+            <div class="urgency-dot normal"></div>
+            <span class="text-slate-500 text-sm">📍 Brampton, ON · Richter LLP</span>
+          </div>
+        </div>
+        <div class="score-ring score-low">58</div>
+      </div>
+      <div style="background: rgba(139,92,246,0.05); border: 1px solid rgba(139,92,246,0.1); border-radius: 8px;" class="p-3 mb-4">
+        <div class="text-xs text-slate-500 mb-1">AI 困境信号</div>
+        <div class="text-xs text-purple-300 leading-relaxed">mortgage arrears · power of sale · occupied · vacant on closing</div>
+      </div>
+      <div class="grid grid-cols-3 gap-3">
+        <div>
+          <div class="text-slate-600 text-xs">要价</div>
+          <div class="font-heading font-semibold text-white text-sm mt-0.5">$590,000</div>
+        </div>
+        <div>
+          <div class="text-slate-600 text-xs">评估价</div>
+          <div class="font-heading font-semibold text-white text-sm mt-0.5">$645,000</div>
+        </div>
+        <div>
+          <div class="text-slate-600 text-xs">截止日期</div>
+          <div class="text-amber-400 font-semibold text-sm mt-0.5">07月31日</div>
+        </div>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- Load More -->
+  <div class="text-center mt-10">
+    <a href="20260610-pricing.html" class="btn-outline" style="padding: 12px 32px;">
+      查看更多资产（升级 Pro 解锁全部 1,247 条）
+    </a>
+    <p class="text-slate-600 text-sm mt-3">免费账号每周显示 5 条最新资产，<a href="20260610-pricing.html" style="color:#F59E0B;text-decoration:none;">升级 Pro</a> 查看全部</p>
+  </div>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer style="background: #030712; border-top: 1px solid rgba(245,158,11,0.08); margin-top: 40px;" class="py-10">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <div class="grad-gold w-7 h-7 rounded-lg flex items-center justify-center">
+        <span class="font-heading font-bold text-xs" style="color:#060B14;">DE</span>
+      </div>
+      <span class="font-heading font-semibold text-white text-sm">DistressedEdge</span>
+    </div>
+    <nav class="flex items-center gap-6">
+      <a href="20260610-index.html" class="text-slate-500 text-sm hover:text-slate-300" style="text-decoration:none;">首页</a>
+      <a href="20260610-pricing.html" class="text-slate-500 text-sm hover:text-slate-300" style="text-decoration:none;">定价</a>
+      <a href="20260610-about.html" class="text-slate-500 text-sm hover:text-slate-300" style="text-decoration:none;">关于</a>
+    </nav>
+    <div class="text-slate-600 text-xs">数据来自公开法律文件，仅供参考。</div>
+  </div>
+</footer>
+
+</body>
+</html>
